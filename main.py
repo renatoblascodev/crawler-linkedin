@@ -77,7 +77,7 @@ async def main():
     parser.add_argument(
         "--login",
         action="store_true",
-        default=True,
+        default=False,
         help="Fazer login no LinkedIn automaticamente",
     )
 
@@ -102,15 +102,10 @@ async def main():
             max_concurrent=args.concurrent,
             enable_auth=args.login,  # Habilita autenticação
         ) as crawler:
-            logger.info("🔐 Iniciando processo de autenticação...")
-
-            # Faz login primeiro se habilitado
-            if args.login and crawler.auth:
-                login_success = await crawler.auth.login()
-                if login_success:
-                    logger.info("✅ Login realizado com sucesso!")
-                else:
-                    logger.warning("⚠️ Login falhou, tentando busca sem auth...")
+            if args.login:
+                logger.info(
+                    "🔐 Autenticação habilitada - será feita automaticamente durante a busca"
+                )
 
             logger.info("🔍 Iniciando busca de jobs...")
 
