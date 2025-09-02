@@ -32,7 +32,7 @@ check_python() {
         log_error "Python 3 não encontrado. Instale Python 3.8+ primeiro."
         exit 1
     fi
-    
+
     PYTHON_VERSION=$(python3 --version | cut -d' ' -f2 | cut -d'.' -f1,2)
     log_info "Python $PYTHON_VERSION encontrado"
 }
@@ -49,38 +49,38 @@ check_pip() {
 # Cria ambiente virtual
 create_venv() {
     log_info "Criando ambiente virtual..."
-    
+
     if [ -d "venv" ]; then
         log_warn "Ambiente virtual já existe. Removendo..."
         rm -rf venv
     fi
-    
+
     python3 -m venv venv
     source venv/bin/activate
-    
+
     log_info "Ambiente virtual criado e ativado"
 }
 
 # Instala dependências Python
 install_dependencies() {
     log_info "Instalando dependências Python..."
-    
+
     # Atualiza pip
     pip install --upgrade pip
-    
+
     # Instala dependências
     pip install -r requirements.txt
-    
+
     log_info "Dependências Python instaladas"
 }
 
 # Instala browsers do Playwright
 install_browsers() {
     log_info "Instalando browsers do Playwright..."
-    
+
     # Instala browsers
     playwright install chromium
-    
+
     # Instala dependências de sistema (Ubuntu/Debian)
     if command -v apt-get &> /dev/null; then
         log_info "Instalando dependências de sistema (Ubuntu/Debian)..."
@@ -96,17 +96,17 @@ install_browsers() {
             libxss-dev \
             libasound2-dev
     fi
-    
+
     log_info "Browsers instalados"
 }
 
 # Cria diretórios necessários
 create_directories() {
     log_info "Criando diretórios..."
-    
+
     mkdir -p data/outputs
     mkdir -p logs
-    
+
     log_info "Diretórios criados"
 }
 
@@ -124,7 +124,7 @@ create_env_file() {
 # Testa instalação
 test_installation() {
     log_info "Testando instalação..."
-    
+
     # Testa import dos módulos principais
     python3 -c "
 import sys
@@ -137,7 +137,7 @@ except ImportError as e:
     print(f'❌ Erro ao importar módulo: {e}')
     sys.exit(1)
 "
-    
+
     # Testa se Chromium está disponível
     python3 -c "
 import asyncio
@@ -155,7 +155,7 @@ async def test_browser():
 
 asyncio.run(test_browser())
 "
-    
+
     log_info "Instalação testada com sucesso!"
 }
 
@@ -187,7 +187,7 @@ main() {
     echo "🔍 Verificando pré-requisitos..."
     check_python
     check_pip
-    
+
     echo
     echo "📦 Configurando ambiente..."
     create_venv
@@ -195,11 +195,11 @@ main() {
     install_browsers
     create_directories
     create_env_file
-    
+
     echo
     echo "🧪 Testando instalação..."
     test_installation
-    
+
     show_usage
 }
 

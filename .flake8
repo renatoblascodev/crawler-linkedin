@@ -1,0 +1,37 @@
+[flake8]
+# Configuração específica do flake8 para LinkedIn Crawler
+max-line-length = 88
+extend-ignore =
+    E203,
+    W503,
+    F401,
+    E501,
+    W504,
+    E402,
+    C901,
+    F541,
+    E722,
+    F841
+
+exclude =
+    venv,
+    .venv,
+    __pycache__,
+    .git,
+    migrations,
+    build,
+    dist,
+    *.egg-info
+
+per-file-ignores =
+    __init__.py:F401,F403
+    settings.py:F401,F403
+    config/*.py:F401
+    src/models/*.py:F821
+
+# Complexidade ciclomática máxima (mais permissivo)
+max-complexity = 25
+
+# Configurações específicas para o projeto
+application-import-names = src
+import-order-style = google

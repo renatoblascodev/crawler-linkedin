@@ -1,0 +1,60 @@
+# Configuração de Pre-commit Hooks para LinkedIn Crawler
+# Versão simplificada sem dependências externas problemáticas
+
+repos:
+  # Hooks básicos para todos os arquivos
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      # Remove espaços em branco no final das linhas
+      - id: trailing-whitespace
+        exclude: '\.md$'
+
+      # Adiciona uma linha em branco no final dos arquivos
+      - id: end-of-file-fixer
+        exclude: '\.json$'
+
+      # Verifica se arquivos grandes não foram commitados por engano
+      - id: check-added-large-files
+        args: ['--maxkb=500']
+
+      # Verifica sintaxe JSON
+      - id: check-json
+        exclude: 'linkedin_session\.json$'
+
+      # Verifica sintaxe YAML
+      - id: check-yaml
+
+      # Verifica se há conflitos de merge
+      - id: check-merge-conflict
+
+      # Verifica se arquivos Python são válidos sintaticamente
+      - id: check-ast
+
+  # Formatação Python com Black
+  - repo: https://github.com/psf/black
+    rev: 23.12.1
+    hooks:
+      - id: black
+        language_version: python3
+        args: [--line-length=88]
+        exclude: '^(venv/|\.venv/|migrations/)'
+
+  # Ordenação de imports com isort
+  - repo: https://github.com/pycqa/isort
+    rev: 5.13.2
+    hooks:
+      - id: isort
+        args: [--profile, black]
+        exclude: '^(venv/|\.venv/|migrations/)'
+
+  # Linting Python com flake8
+  - repo: https://github.com/pycqa/flake8
+    rev: 7.0.0
+    hooks:
+      - id: flake8
+        exclude: '^(venv/|\.venv/|migrations/)'
+
+# Configurações globais
+default_stages: [pre-commit, pre-push]
+fail_fast: false

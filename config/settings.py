@@ -39,21 +39,27 @@ DEFAULT_SEARCH_PARAMS = {
 
 # User Agents para rotação
 USER_AGENTS = [
-    ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-     "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"),
-    
-    ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-     "AppleWebKit/537.36 (KHTML, like Gecko) "
-     "Chrome/120.0.0.0 Safari/537.36"),
-    
-    ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
-     "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"),
-    
-    ("Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:120.0) "
-     "Gecko/20100101 Firefox/120.0"),
-    
-    ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:120.0) "
-     "Gecko/20100101 Firefox/120.0"),
+    (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    ),
+    (
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/120.0.0.0 Safari/537.36"
+    ),
+    (
+        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    ),
+    (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:120.0) "
+        "Gecko/20100101 Firefox/120.0"
+    ),
+    (
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:120.0) "
+        "Gecko/20100101 Firefox/120.0"
+    ),
 ]
 
 # Configurações de output
@@ -71,14 +77,15 @@ PROXY_CONFIG = {
     "proxies": [
         # Adicione seus proxies aqui se necessário
         # {"http": "http://proxy1:port", "https": "https://proxy1:port"},
-    ]
+    ],
 }
 
 # Configurações de logging
 LOGGING_CONFIG = {
     "level": "INFO",
-    "format": ("{time:YYYY-MM-DD HH:mm:ss} | {level} | "
-               "{name}:{function}:{line} | {message}"),
+    "format": (
+        "{time:YYYY-MM-DD HH:mm:ss} | {level} | " "{name}:{function}:{line} | {message}"
+    ),
     "rotation": "10 MB",
     "retention": "7 days",
 }
@@ -100,8 +107,9 @@ LINKEDIN_SELECTORS = {
 
 # Headers HTTP padrão
 DEFAULT_HEADERS = {
-    "Accept": ("text/html,application/xhtml+xml,application/xml;q=0.9,"
-               "image/webp,*/*;q=0.8"),
+    "Accept": (
+        "text/html,application/xhtml+xml,application/xml;q=0.9," "image/webp,*/*;q=0.8"
+    ),
     "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
     "Accept-Encoding": "gzip, deflate, br",
     "DNT": "1",
