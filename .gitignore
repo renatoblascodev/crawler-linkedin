@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+.pytest_cache/
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment Variables
+.env
+
+# Logs
+logs/*.log
+*.log
+
+# Output Files
+data/outputs/*.json
+data/outputs/*.csv
+*.json
+temp_*
+test_*
+
+# Session Files
+linkedin_session.json
+session_*.json
+
+# OS
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Backup files
+*.bak
+*.backup

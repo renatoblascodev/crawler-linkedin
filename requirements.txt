@@ -1,0 +1,25 @@
+# Core dependencies
+playwright==1.40.0
+beautifulsoup4==4.12.2
+pandas==2.1.4
+requests==2.31.0
+
+# Utilities
+fake-useragent==1.4.0
+python-dotenv==1.0.0
+pydantic==2.5.2
+
+# Data processing
+lxml==4.9.3
+cssselect==1.2.0
+
+# Async support
+aiofiles==23.2.0
+asyncio-throttle==1.0.2
+
+# Logging and monitoring
+loguru==0.7.2
+
+# Optional: Database support
+# sqlalchemy==2.0.23
+# asyncpg==0.29.0
